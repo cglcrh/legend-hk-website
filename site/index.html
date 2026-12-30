@@ -179,7 +179,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 .sol-icon svg { width: 28px; height: 28px; }
 .sol-num { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: var(--blue-600); }
 .solution h3 { font-size: 19px; font-weight: 700; margin-top: 2px; }
-.solution .cn { font-size: 12.5px; color: var(--ink-500); margin-top: 2px; }
 .solution p { margin-top: 16px; color: var(--ink-700); font-size: 14.5px; }
 .sol-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .sol-tags span { font-size: 12px; font-weight: 600; color: var(--blue-600); background: var(--surface-soft); border: 1px solid var(--line); padding: 5px 11px; border-radius: 999px; }
@@ -332,9 +331,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
         </a>
         <div class="dropdown">
-          <a href="#solutions" data-sol="0">Business Systems<small>业务系统 · <span data-count="business">7</span> modules</small></a>
-          <a href="#solutions" data-sol="1">Production Systems<small>生产系统 · <span data-count="production">11</span> modules</small></a>
-          <a href="#solutions" data-sol="2">Smart Scenarios<small>智能场景 · <span data-count="scenarios">2</span> modules</small></a>
+          <a href="#solutions" data-sol="0">Business Systems<small><span data-count="business">7</span> modules</small></a>
+          <a href="#solutions" data-sol="1">Production Systems<small><span data-count="production">11</span> modules</small></a>
+          <a href="#solutions" data-sol="2">Smart Scenarios<small><span data-count="scenarios">2</span> modules</small></a>
         </div>
       </div>
       <div class="nav-item">
@@ -539,48 +538,48 @@ button { font: inherit; cursor: pointer; border: 0; background: none; }
 <script>
 const solutions = [
   {
-    key: "business", num: "PILLAR 01", title: "Business Systems", cn: "业务系统",
+    key: "business", num: "PILLAR 01", title: "Business Systems",
     desc: "Core administrative and collaboration modules that keep everyday operations clear, controlled and connected.",
     tags: ["Todo", "Knowledge Base", "Expense", "Procurement", "Approval", "HRMS"],
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="15" width="7" height="5" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>',
-    bullets: ["Todo 系统 · 任务与待办协同", "知识库 kb · 企业知识沉淀与共享", "报销系统 ars / 采购系统 prc", "综合业务平台 gbp / 审批系统 appr", "人力资源系统 hrms"]
+    bullets: ["Todo · task and to-do collaboration", "Knowledge Base kb · capturing and sharing company knowledge", "Expense ars / Procurement prc", "Business Platform gbp / Approval appr", "Human Resources hrms"]
   },
   {
-    key: "production", num: "PILLAR 02", title: "Production Systems", cn: "生产系统",
+    key: "production", num: "PILLAR 02", title: "Production Systems",
     desc: "A complete operational suite covering finance, bookkeeping, messaging, document management, legal and IT operations.",
     tags: ["Finance", "Bookkeeping", "Documents", "IT Ops", "Messaging"],
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16V9M12 16V4M18 16v-5"/><path d="M4 20h16"/></svg>',
     listFrom: "production" // module list is generated from the catalogue below
   },
   {
-    key: "scenarios", num: "PILLAR 03", title: "Smart Scenarios", cn: "智能场景",
+    key: "scenarios", num: "PILLAR 03", title: "Smart Scenarios",
     desc: "Ready-to-use combinations of systems and templates for recurring business scenarios, deployed quickly and consistently.",
     tags: ["Scenario Templates", "Unified Identity", "File Workflow", "Standard Platform", "Compliance"],
     icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2L12 3z"/><path d="M19 16l1 2.2L22 19l-2 1-1 2-1-2-2-1 2-1 1-2z"/></svg>',
-    bullets: ["场景化快速组合：按业务流程串联多个系统模块", "统一身份认证与权限管控", "文件流转与模版化交付", "统一规范平台：标准化流程与治理口径", "可复制的场景模板，缩短上线周期"]
+    bullets: ["Scenario-based assembly: chain multiple modules along your business processes", "Unified identity and access control", "Document routing and template-based delivery", "Standards Platform: standardised processes and governance", "Reusable scenario templates that shorten time to go-live"]
   }
 ];
 
 const groups = [
   {
-    key: "business", title: "Business Systems", cn: "业务系统",
+    key: "business", title: "Business Systems",
     apps: [
-      ["Todo 系统","todo"], ["知识库","kb"], ["报销系统","ars"], ["采购系统","prc"],
-      ["综合业务平台","gbp"], ["审批系统","appr"], ["人力资源系统","hrms"]
+      ["Todo","todo"], ["Knowledge Base","kb"], ["Expense","ars"], ["Procurement","prc"],
+      ["Business Platform","gbp"], ["Approval","appr"], ["Human Resources","hrms"]
     ]
   },
   {
-    key: "production", title: "Production Systems", cn: "生产系统",
+    key: "production", title: "Production Systems",
     apps: [
-      ["招聘系统","hr"], ["监控系统","es"], ["短信系统","sas"], ["IT 运维系统","it"],
-      ["财务中台","data"], ["电子记账系统","ebank"], ["网关系统","gateway"], ["文件系统","file"],
-      ["法务系统","legal"], ["统一规范平台","platform"], ["模版系统","template"]
+      ["Recruitment","hr"], ["Monitoring","es"], ["SMS","sas"], ["IT Operations","it"],
+      ["Finance Hub","data"], ["E-Bookkeeping","ebank"], ["Gateway","gateway"], ["File Management","file"],
+      ["Legal","legal"], ["Standards Platform","platform"], ["Template System","template"]
     ]
   },
   {
-    key: "scenarios", title: "Smart Scenarios", cn: "智能场景",
+    key: "scenarios", title: "Smart Scenarios",
     apps: [
-      ["统一身份认证","auth"], ["智慧场景模板","template"]
+      ["Unified Identity","auth"], ["Scenario Templates","template"]
     ]
   }
 ];
@@ -623,13 +622,13 @@ const news = [
 ];
 
 function initials(name) {
-  const clean = name.replace(/系统|平台|中台|官网/g, "").trim();
-  return clean.slice(0, 2).toUpperCase();
+  const words = name.split(/[^A-Za-z0-9]+/).filter(Boolean);
+  return (words.length > 1 ? words.map(w => w[0]).join("") : name.slice(0, 2)).slice(0, 3).toUpperCase();
 }
 
 document.getElementById("solutionGrid").innerHTML = solutions.map((s, i) => `
   <article class="solution" id="sol-${i}">
-    <div class="sol-top"><div class="sol-icon">${s.icon}</div><div><div class="sol-num">${pillarNum(s)}</div><h3>${s.title}</h3><div class="cn">${s.cn}</div></div></div>
+    <div class="sol-top"><div class="sol-icon">${s.icon}</div><div><div class="sol-num">${pillarNum(s)}</div><h3>${s.title}</h3></div></div>
     <p>${s.desc}</p>
     <div class="sol-tags">${s.tags.slice(0, 5).map(t => `<span>${t}</span>`).join("")}</div>
     <button class="text-link" data-open="${i}">Learn more
@@ -660,7 +659,7 @@ function renderCatalogue() {
       visible += apps.length;
       if (!apps.length) return "";
       return `<div class="group-block" id="group-${g.key}">
-        <div class="group-title"><h3>${g.title}</h3><span>${g.cn}</span><span class="count">${apps.length} modules</span></div>
+        <div class="group-title"><h3>${g.title}</h3><span class="count">${apps.length} modules</span></div>
         <div class="app-grid">${apps.map(([name, code]) => `
           <div class="app-card">
             <div class="app-badge">${initials(name)}</div>
@@ -699,7 +698,7 @@ const modal = document.getElementById("modal");
 function openModal(i) {
   const s = solutions[i];
   document.getElementById("modalNum").textContent = pillarNum(s);
-  document.getElementById("modalTitle").textContent = s.title + " · " + s.cn;
+  document.getElementById("modalTitle").textContent = s.title;
   document.getElementById("modalDesc").textContent = s.desc;
   const lines = s.listFrom ? moduleLines(s.listFrom) : s.bullets;
   document.getElementById("modalList").innerHTML = lines.map(b => `<li>${b}</li>`).join("");
